@@ -4,8 +4,8 @@
 // Sayfadaki form: <form id="kampanyaFormu" data-kaynak="kampanya-..." data-arac="...">
 // Supabase'deki kaynak kısıtı "kampanya-" ile başlayan değerleri kabul eder (supabase/leads.sql).
 
-const SUPABASE_URL = 'https://avwqlrpeuwzatciwnhxp.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_PJXaj6K9LDnQN--KTyjAaA_FMZcCgiy';
+const SUPABASE_URL = 'https://pbmdfsjhmbuohcqgzwud.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_-UYn_tEd_5sD0JiZlIIm3g_OLaPnBS6';
 const HUBSPOT_PORTAL_ID = '148267519';
 const HUBSPOT_FORM_ID = '6682f757-8340-4c04-a898-a7c480a431b6';
 
