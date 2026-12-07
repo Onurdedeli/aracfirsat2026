@@ -8,7 +8,7 @@
 create table if not exists public.leads (
   id            bigint generated always as identity primary key,
   olusturma     timestamptz not null default now(),
-  kaynak        text not null check (kaynak in ('test-surusu-formu', 'karsilastirma-cta', 'exit-intent')),
+  kaynak        text not null check (kaynak in ('test-surusu-formu', 'karsilastirma-cta', 'exit-intent') or kaynak ~ '^kampanya-[a-z0-9-]{1,60}$'),
   telefon       text not null check (telefon ~ '^\+905[0-9]{9}$'),
   ad_soyad      text check (char_length(ad_soyad) <= 120),
   eposta        text check (char_length(eposta) <= 200),
