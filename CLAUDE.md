@@ -59,6 +59,7 @@ Admin (require `x-admin-key` header):
 
 - On GitHub Pages there is no server, so `leadIlet()` in `app.js` writes every lead to Supabase (`SUPABASE_URL` / `SUPABASE_ANON_KEY` constants; empty = skipped) and, only when an email is present, to the HubSpot form. The HubSpot form requires `email` and rejects phone-only submissions with 400.
 - Table, RLS and grants: `supabase/leads.sql` (anon can only INSERT; leads are read in the Supabase dashboard).
+- Lead summary email: `supabase/lead-ozet.sql` schedules `lead_ozet_gonder()` with pg_cron at 09:00 and 21:00 Istanbul; it emails the last 12 hours' lead count by source (rows whose `ad_soyad` starts with `TEST` are skipped) through the Resend API via pg_net. The Resend key and recipient live in Supabase Vault (`resend_api_key`, `lead_bildirim_alici`, optional `lead_bildirim_gonderen`), never in the repo. Add a label for each new campaign `kaynak` there.
 
 ### Campaign pages (`/kampanya/*.html`)
 
