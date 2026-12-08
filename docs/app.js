@@ -1,7 +1,7 @@
 // ─── GÖMÜLÜ ARAÇ VERİLERİ (GitHub Pages statik mod) ─────
 const ARAC_VERILERI = [
-  { id:1, marka:"Toyota", model:"Corolla 1.5 Vision Plus", segment:"sedan", yakit:"benzin", motor:"1.5L Benzin", vites:"CVT", hp:125, fiyat:2545500, gorsel:"img/car-1.jpg", aktif:1 },
-  { id:2, marka:"Toyota", model:"C-HR 1.8 Hybrid Flame", segment:"crossover", yakit:"hybrid", motor:"1.8L Hybrid", vites:"e-CVT", hp:140, fiyat:2859000, gorsel:"img/car-2.jpg", aktif:1 },
+  { id:1, marka:"Toyota", model:"Corolla 1.5 Vision Plus", segment:"sedan", yakit:"benzin", motor:"1.5L Benzin", vites:"CVT", hp:125, fiyat:2554000, gorsel:"img/car-1.jpg", aktif:1 },
+  { id:2, marka:"Toyota", model:"C-HR 1.8 Hybrid Flame", segment:"crossover", yakit:"hybrid", motor:"1.8L Hybrid", vites:"e-CVT", hp:140, fiyat:2867000, gorsel:"img/car-2.jpg", aktif:1 },
   { id:3, marka:"Honda", model:"Civic 1.5 Turbo Elegance", segment:"sedan", yakit:"benzin", motor:"1.5L Turbo", vites:"CVT", hp:182, fiyat:1520000, gorsel:"img/car-3.jpg", aktif:0 },
   { id:4, marka:"Hyundai", model:"Tucson 1.6 T-GDI Elite", segment:"suv", yakit:"benzin", motor:"1.6L Turbo", vites:"DCT 7", hp:180, fiyat:3520000, gorsel:"img/car-4.jpg", aktif:1 },
   { id:5, marka:"Volkswagen", model:"Golf 1.5 eTSI Style", segment:"hatchback", yakit:"hybrid", motor:"1.5L eTSI Mild Hybrid", vites:"DSG 7", hp:150, fiyat:3591100, gorsel:"img/car-5.jpg", aktif:1 },
@@ -30,7 +30,7 @@ const ARAC_VERILERI = [
   { id:28, marka:"Mazda", model:"CX-30 2.0 Skyactiv-G", segment:"crossover", yakit:"benzin", motor:"2.0L Skyactiv", vites:"Otomatik 6", hp:150, fiyat:1420000, gorsel:"img/car-28.jpg", aktif:0 },
   { id:29, marka:"MG", model:"ZS EV Luxury", segment:"suv", yakit:"elektrik", motor:"Elektrik", vites:"Otonom", hp:177, fiyat:1250000, gorsel:"img/car-29.jpg", aktif:0 },
   { id:30, marka:"BYD", model:"Seal AWD Excellence", segment:"sedan", yakit:"elektrik", motor:"Elektrik", vites:"Otonom", hp:523, fiyat:4077000, gorsel:"img/car-30.jpg", aktif:1 },
-  { id:31, marka:"Toyota", model:"Yaris 1.5 Hybrid Flame", segment:"hatchback", yakit:"hybrid", motor:"1.5L Hybrid", vites:"e-CVT", hp:116, fiyat:2546500, gorsel:"img/car-31.jpg", aktif:1 },
+  { id:31, marka:"Toyota", model:"Yaris 1.5 Hybrid Flame", segment:"hatchback", yakit:"hybrid", motor:"1.5L Hybrid", vites:"e-CVT", hp:116, fiyat:2555000, gorsel:"img/car-31.jpg", aktif:1 },
   { id:32, marka:"Volkswagen", model:"Polo 1.0 TSI Life", segment:"hatchback", yakit:"benzin", motor:"1.0L TSI", vites:"DSG 7", hp:95, fiyat:1050000, gorsel:"img/car-32.jpg", aktif:0 },
   { id:33, marka:"Volkswagen", model:"T-Roc 1.5 eTSI Style", segment:"crossover", yakit:"hybrid", motor:"1.5L eTSI Mild Hybrid", vites:"DSG 7", hp:150, fiyat:3505100, gorsel:"img/car-33.jpg", aktif:1 },
   { id:34, marka:"Renault", model:"Taliant 1.0 TCe Joy", segment:"sedan", yakit:"benzin", motor:"1.0L Turbo", vites:"Manuel 5", hp:90, fiyat:685000, gorsel:"img/car-34.jpg", aktif:0 },
@@ -42,7 +42,7 @@ const ARAC_VERILERI = [
   { id:40, marka:"Peugeot", model:"2008 1.2 Hybrid 145 GT", segment:"crossover", yakit:"hybrid", motor:"1.2L Hybrid", vites:"eDCS6", hp:145, fiyat:2632000, gorsel:"img/car-40.jpg", aktif:1 },
   { id:41, marka:"Seat", model:"Leon 1.5 eTSI Style", segment:"hatchback", yakit:"hybrid", motor:"1.5L eTSI Mild Hybrid", vites:"DSG 7", hp:116, fiyat:2560100, gorsel:"img/car-41.jpg", aktif:1 },
   { id:42, marka:"Seat", model:"Arona 1.0 TSI Style Plus", segment:"crossover", yakit:"benzin", motor:"1.0L TSI", vites:"DSG 7", hp:116, fiyat:2050100, gorsel:"img/car-42.jpg", aktif:1 },
-  { id:43, marka:"Toyota", model:"Corolla Cross 1.8 Hybrid Flame", segment:"suv", yakit:"hybrid", motor:"1.8L Hybrid", vites:"e-CVT", hp:140, fiyat:3413000, gorsel:"img/car-43.jpg", aktif:1 },
+  { id:43, marka:"Toyota", model:"Corolla Cross 1.8 Hybrid Flame", segment:"suv", yakit:"hybrid", motor:"1.8L Hybrid", vites:"e-CVT", hp:140, fiyat:3422000, gorsel:"img/car-43.jpg", aktif:1 },
   { id:44, marka:"Skoda", model:"Kamiq 1.0 TSI Elite", segment:"crossover", yakit:"benzin", motor:"1.0L TSI", vites:"DSG 7", hp:115, fiyat:2150000, gorsel:"img/car-44.jpg", aktif:1 },
   { id:45, marka:"Kia", model:"Ceed 1.5 T-GDI GT-Line", segment:"hatchback", yakit:"benzin", motor:"1.5L Turbo", vites:"DCT 7", hp:160, fiyat:1290000, gorsel:"img/car-45.jpg", aktif:0 },
   { id:46, marka:"Honda", model:"HR-V 1.5 e:HEV Advance", segment:"suv", yakit:"hybrid", motor:"1.5L Hybrid", vites:"e-CVT", hp:131, fiyat:2965000, gorsel:"img/car-46.jpg", aktif:1 },
@@ -71,7 +71,7 @@ const ARAC_VERILERI = [
 const MOTOSIKLET_VERILERI = [
   { id:101, tip:"motosiklet", marka:"Honda", model:"PCX125", segment:"scooter", yakit:"benzin", motor:"125 cc", vites:"CVT", hp:13, fiyat:207000, gorsel:"img/moto-1.jpg", aktif:1 },
   { id:102, tip:"motosiklet", marka:"Yamaha", model:"NMAX 125", segment:"scooter", yakit:"benzin", motor:"125 cc", vites:"CVT", hp:12, fiyat:307000, gorsel:"img/moto-2.jpg", aktif:1 },
-  { id:103, tip:"motosiklet", marka:"Honda", model:"Forza 250", segment:"scooter", yakit:"benzin", motor:"249 cc", vites:"CVT", hp:23, fiyat:385750, gorsel:"img/moto-3.jpg", aktif:1 },
+  { id:103, tip:"motosiklet", marka:"Honda", model:"Forza 250", segment:"scooter", yakit:"benzin", motor:"249 cc", vites:"CVT", hp:23, fiyat:395500, gorsel:"img/moto-3.jpg", aktif:1 },
   { id:104, tip:"motosiklet", marka:"Yamaha", model:"XMAX 250", segment:"scooter", yakit:"benzin", motor:"250 cc", vites:"CVT", hp:23, fiyat:401000, gorsel:"img/moto-4.jpg", aktif:1 },
   { id:105, tip:"motosiklet", marka:"Yamaha", model:"NEO's Çift Bataryalı", segment:"scooter", yakit:"elektrik", motor:"Elektrik", vites:"Otomatik", hp:3, fiyat:149500, gorsel:"img/moto-5.jpg", aktif:1 },
   { id:106, tip:"motosiklet", marka:"Bajaj", model:"Pulsar NS 200 UG2", segment:"naked", yakit:"benzin", motor:"199 cc", vites:"Manuel 6", hp:25, fiyat:231700, gorsel:"img/moto-6.jpg", aktif:1 },
@@ -80,12 +80,12 @@ const MOTOSIKLET_VERILERI = [
   { id:109, tip:"motosiklet", marka:"Honda", model:"CB650R", segment:"naked", yakit:"benzin", motor:"649 cc", vites:"Manuel 6", hp:95, fiyat:869250, gorsel:"img/moto-9.jpg", aktif:1 },
   { id:110, tip:"motosiklet", marka:"Honda", model:"NX500", segment:"adventure", yakit:"benzin", motor:"471 cc", vites:"Manuel 6", hp:48, fiyat:620000, gorsel:"img/moto-10.jpg", aktif:1 },
   { id:111, tip:"motosiklet", marka:"Yamaha", model:"Ténéré 700", segment:"adventure", yakit:"benzin", motor:"689 cc", vites:"Manuel 6", hp:73, fiyat:966500, gorsel:"img/moto-11.jpg", aktif:1 },
-  { id:112, tip:"motosiklet", marka:"Honda", model:"CRF1100L Africa Twin ES-DCT", segment:"adventure", yakit:"benzin", motor:"1084 cc", vites:"DCT", hp:102, fiyat:1405000, gorsel:"img/moto-12.jpg", aktif:1 },
+  { id:112, tip:"motosiklet", marka:"Honda", model:"CRF1100L Africa Twin ES-DCT", segment:"adventure", yakit:"benzin", motor:"1084 cc", vites:"DCT", hp:102, fiyat:1433000, gorsel:"img/moto-12.jpg", aktif:1 },
   { id:113, tip:"motosiklet", marka:"BMW", model:"R 1300 GS", segment:"adventure", yakit:"benzin", motor:"1300 cc Boxer", vites:"Manuel 6", hp:145, fiyat:2049823, gorsel:"img/moto-13.jpg", aktif:1 },
   { id:114, tip:"motosiklet", marka:"Yamaha", model:"YZF-R3", segment:"sport", yakit:"benzin", motor:"321 cc", vites:"Manuel 6", hp:42, fiyat:641500, gorsel:"img/moto-14.jpg", aktif:1 },
   { id:115, tip:"motosiklet", marka:"CFMoto", model:"675 SR-R", segment:"sport", yakit:"benzin", motor:"674 cc", vites:"Manuel 6", hp:95, fiyat:611800, gorsel:"img/moto-15.jpg", aktif:1 },
   { id:116, tip:"motosiklet", marka:"Honda", model:"CBR650R", segment:"sport", yakit:"benzin", motor:"649 cc", vites:"Manuel 6", hp:95, fiyat:885750, gorsel:"img/moto-16.jpg", aktif:1 },
-  { id:117, tip:"motosiklet", marka:"Honda", model:"GL1800 Gold Wing", segment:"touring", yakit:"benzin", motor:"1833 cc Boxer", vites:"DCT", hp:126, fiyat:2857500, gorsel:"img/moto-17.jpg", aktif:1 }
+  { id:117, tip:"motosiklet", marka:"Honda", model:"GL1800 Gold Wing", segment:"touring", yakit:"benzin", motor:"1833 cc Boxer", vites:"DCT", hp:126, fiyat:2914750, gorsel:"img/moto-17.jpg", aktif:1 }
 ];
 
 let tumAraclar = [];
@@ -126,7 +126,7 @@ function getUTM() {
 const UTM = getUTM();
 
 // Statik moddaki araç fiyatlarının en son güncellendiği tarih — fiyatları güncelleyince bunu da değiştirin
-const FIYAT_GUNCELLEME_TARIHI = '2026-11-17';
+const FIYAT_GUNCELLEME_TARIHI = '2026-12-01';
 
 // ─── YARDIMCILAR ─────────────────────────────────────────
 function fiyatFormat(fiyat) {

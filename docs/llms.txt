@@ -1,6 +1,6 @@
 # AraçFırsat
 
-> Türkiye'deki sıfır otomobil ve motosiklet liste fiyatlarını karşılaştıran ve test sürüşü talebi alan site. Fiyatlar Türk lirası (TRY) cinsinden liste fiyatlarıdır, ayda bir güncellenir. Son güncelleme: 2026-11-17.
+> Türkiye'deki sıfır otomobil ve motosiklet liste fiyatlarını karşılaştıran ve test sürüşü talebi alan site. Fiyatlar Türk lirası (TRY) cinsinden liste fiyatlarıdır, ayda bir güncellenir. Son güncelleme: 2026-12-01.
 
 Fiyatlar marka liste fiyatlarıdır; bayi kampanyası, kredi ve takas koşullarına göre ödenecek tutar değişebilir. Site Smatch Bilişim Teknolojileri A.Ş.'ye aittir.
 
@@ -9,7 +9,7 @@ Fiyatlar marka liste fiyatlarıdır; bayi kampanyası, kredi ve takas koşullar�
 - [Ana sayfa](https://aracfirsat.com/): araç listesi, filtreler, iki aracı yan yana karşılaştırma ve test sürüşü formu
 - [Fiyat listesi](https://aracfirsat.com/fiyat-listesi.html): tüm aktif modellerin tek tablo halinde fiyatları
 
-## Sıfır otomobil fiyatları (17 Kasım 2026)
+## Sıfır otomobil fiyatları (1 Aralık 2026)
 
 - [Audi A3 Sedan 1.5 TFSI Advanced](https://aracfirsat.com/fiyat/audi-a3-sedan-1-5-tfsi-advanced.html): 4.297.896 ₺ — Sedan, 1.5L TFSI, 150 HP, S-Tronic 7
 - [BMW 320i M Sport](https://aracfirsat.com/fiyat/bmw-320i-m-sport.html): 6.378.000 ₺ — Sedan, 1.6L Turbo, 170 HP, Otomatik 8
@@ -54,27 +54,27 @@ Fiyatlar marka liste fiyatlarıdır; bayi kampanyası, kredi ve takas koşullar�
 - [Suzuki Vitara 1.4 Boosterjet GLX Black Edition](https://aracfirsat.com/fiyat/suzuki-vitara-1-4-boosterjet-glx-black-edition.html): 2.665.000 ₺ — SUV, 1.4L Mild Hybrid, 129 HP, Otomatik 6
 - [Tesla Model Y Performance AWD](https://aracfirsat.com/fiyat/tesla-model-y-performance-awd.html): 4.966.500 ₺ — SUV, Elektrik, 462 HP, Otonom
 - [Togg T10X V1 RWD Uzun Menzil](https://aracfirsat.com/fiyat/togg-t10x-v1-rwd-uzun-menzil.html): 2.219.668 ₺ — SUV, Elektrik, 218 HP, Otonom
-- [Toyota Corolla 1.5 Vision Plus](https://aracfirsat.com/fiyat/toyota-corolla-1-5-vision-plus.html): 2.545.500 ₺ — Sedan, 1.5L Benzin, 125 HP, CVT
-- [Toyota Yaris 1.5 Hybrid Flame](https://aracfirsat.com/fiyat/toyota-yaris-1-5-hybrid-flame.html): 2.546.500 ₺ — Hatchback, 1.5L Hybrid, 116 HP, e-CVT
-- [Toyota C-HR 1.8 Hybrid Flame](https://aracfirsat.com/fiyat/toyota-c-hr-1-8-hybrid-flame.html): 2.859.000 ₺ — Crossover, 1.8L Hybrid, 140 HP, e-CVT
-- [Toyota Corolla Cross 1.8 Hybrid Flame](https://aracfirsat.com/fiyat/toyota-corolla-cross-1-8-hybrid-flame.html): 3.413.000 ₺ — SUV, 1.8L Hybrid, 140 HP, e-CVT
+- [Toyota Corolla 1.5 Vision Plus](https://aracfirsat.com/fiyat/toyota-corolla-1-5-vision-plus.html): 2.554.000 ₺ — Sedan, 1.5L Benzin, 125 HP, CVT
+- [Toyota Yaris 1.5 Hybrid Flame](https://aracfirsat.com/fiyat/toyota-yaris-1-5-hybrid-flame.html): 2.555.000 ₺ — Hatchback, 1.5L Hybrid, 116 HP, e-CVT
+- [Toyota C-HR 1.8 Hybrid Flame](https://aracfirsat.com/fiyat/toyota-c-hr-1-8-hybrid-flame.html): 2.867.000 ₺ — Crossover, 1.8L Hybrid, 140 HP, e-CVT
+- [Toyota Corolla Cross 1.8 Hybrid Flame](https://aracfirsat.com/fiyat/toyota-corolla-cross-1-8-hybrid-flame.html): 3.422.000 ₺ — SUV, 1.8L Hybrid, 140 HP, e-CVT
 - [Volkswagen T-Roc 1.5 eTSI Style](https://aracfirsat.com/fiyat/volkswagen-t-roc-1-5-etsi-style.html): 3.505.100 ₺ — Crossover, 1.5L eTSI Mild Hybrid, 150 HP, DSG 7
 - [Volkswagen Golf 1.5 eTSI Style](https://aracfirsat.com/fiyat/volkswagen-golf-1-5-etsi-style.html): 3.591.100 ₺ — Hatchback, 1.5L eTSI Mild Hybrid, 150 HP, DSG 7
 - [Volkswagen Tiguan 1.5 eTSI Life](https://aracfirsat.com/fiyat/volkswagen-tiguan-1-5-etsi-life.html): 3.600.100 ₺ — SUV, 1.5L eTSI Mild Hybrid, 150 HP, DSG 7
 - [Volkswagen Passat 1.5 eTSI Elegance](https://aracfirsat.com/fiyat/volkswagen-passat-1-5-etsi-elegance.html): 5.053.100 ₺ — Sedan, 1.5L eTSI Mild Hybrid, 150 HP, DSG 7
 
-## Sıfır motosiklet fiyatları (17 Kasım 2026)
+## Sıfır motosiklet fiyatları (1 Aralık 2026)
 
 - [Bajaj Pulsar NS 200 UG2](https://aracfirsat.com/fiyat/bajaj-pulsar-ns-200-ug2.html): 231.700 ₺ — Naked, 199 cc, 25 PS, Manuel 6
 - [BMW R 1300 GS](https://aracfirsat.com/fiyat/bmw-r-1300-gs.html): 2.049.823 ₺ — Adventure, 1300 cc Boxer, 145 PS, Manuel 6
 - [CFMoto 675 SR-R](https://aracfirsat.com/fiyat/cfmoto-675-sr-r.html): 611.800 ₺ — Sport, 674 cc, 95 PS, Manuel 6
 - [Honda PCX125](https://aracfirsat.com/fiyat/honda-pcx125.html): 207.000 ₺ — Scooter, 125 cc, 13 PS, CVT
-- [Honda Forza 250](https://aracfirsat.com/fiyat/honda-forza-250.html): 385.750 ₺ — Scooter, 249 cc, 23 PS, CVT
+- [Honda Forza 250](https://aracfirsat.com/fiyat/honda-forza-250.html): 395.500 ₺ — Scooter, 249 cc, 23 PS, CVT
 - [Honda NX500](https://aracfirsat.com/fiyat/honda-nx500.html): 620.000 ₺ — Adventure, 471 cc, 48 PS, Manuel 6
 - [Honda CB650R](https://aracfirsat.com/fiyat/honda-cb650r.html): 869.250 ₺ — Naked, 649 cc, 95 PS, Manuel 6
 - [Honda CBR650R](https://aracfirsat.com/fiyat/honda-cbr650r.html): 885.750 ₺ — Sport, 649 cc, 95 PS, Manuel 6
-- [Honda CRF1100L Africa Twin ES-DCT](https://aracfirsat.com/fiyat/honda-crf1100l-africa-twin-es-dct.html): 1.405.000 ₺ — Adventure, 1084 cc, 102 PS, DCT
-- [Honda GL1800 Gold Wing](https://aracfirsat.com/fiyat/honda-gl1800-gold-wing.html): 2.857.500 ₺ — Touring, 1833 cc Boxer, 126 PS, DCT
+- [Honda CRF1100L Africa Twin ES-DCT](https://aracfirsat.com/fiyat/honda-crf1100l-africa-twin-es-dct.html): 1.433.000 ₺ — Adventure, 1084 cc, 102 PS, DCT
+- [Honda GL1800 Gold Wing](https://aracfirsat.com/fiyat/honda-gl1800-gold-wing.html): 2.914.750 ₺ — Touring, 1833 cc Boxer, 126 PS, DCT
 - [KTM 390 Duke](https://aracfirsat.com/fiyat/ktm-390-duke.html): 587.000 ₺ — Naked, 399 cc, 45 PS, Manuel 6
 - [Yamaha NEO's Çift Bataryalı](https://aracfirsat.com/fiyat/yamaha-neo-s-cift-bataryali.html): 149.500 ₺ — Scooter, Elektrik, 3 PS, Otomatik
 - [Yamaha NMAX 125](https://aracfirsat.com/fiyat/yamaha-nmax-125.html): 307.000 ₺ — Scooter, 125 cc, 12 PS, CVT
