@@ -34,6 +34,8 @@
     .kampanya-kart h1 { font-size: 1.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 0.4rem; color: var(--dark); }
     .kampanya-kart .alt-baslik { color: var(--text-light); margin-bottom: 1.25rem; }
     .kampanya-kart .form-group { margin-bottom: 0.9rem; }
+    .kampanya-kart .alan-notu { display: block; margin-top: 0.3rem; font-size: 0.78rem; color: #777; }
+    .kampanya-kart select:disabled { background: #f3f3f3; color: #999; }
     .kampanya-kart .btn-submit { width: 100%; }
     .kampanya-kart .btn-submit:disabled { opacity: 0.6; cursor: wait; }
     .kampanya-basari { text-align: center; padding: 2rem 0; }
@@ -117,97 +119,16 @@
             </div>
             <div class="form-group">
               <label for="sehir">Şehir *</label>
-              <select id="sehir" name="sehir" required>
-                <option value="">Şehir Seçin</option>
-                <optgroup label="Büyük şehirler">
-                  <option>İstanbul</option>
-                  <option>Ankara</option>
-                  <option>İzmir</option>
-                </optgroup>
-                <optgroup label="Tüm iller">
-                  <option>Adana</option>
-                  <option>Adıyaman</option>
-                  <option>Afyonkarahisar</option>
-                  <option>Ağrı</option>
-                  <option>Aksaray</option>
-                  <option>Amasya</option>
-                  <option>Ankara</option>
-                  <option>Antalya</option>
-                  <option>Ardahan</option>
-                  <option>Artvin</option>
-                  <option>Aydın</option>
-                  <option>Balıkesir</option>
-                  <option>Bartın</option>
-                  <option>Batman</option>
-                  <option>Bayburt</option>
-                  <option>Bilecik</option>
-                  <option>Bingöl</option>
-                  <option>Bitlis</option>
-                  <option>Bolu</option>
-                  <option>Burdur</option>
-                  <option>Bursa</option>
-                  <option>Çanakkale</option>
-                  <option>Çankırı</option>
-                  <option>Çorum</option>
-                  <option>Denizli</option>
-                  <option>Diyarbakır</option>
-                  <option>Düzce</option>
-                  <option>Edirne</option>
-                  <option>Elazığ</option>
-                  <option>Erzincan</option>
-                  <option>Erzurum</option>
-                  <option>Eskişehir</option>
-                  <option>Gaziantep</option>
-                  <option>Giresun</option>
-                  <option>Gümüşhane</option>
-                  <option>Hakkari</option>
-                  <option>Hatay</option>
-                  <option>Iğdır</option>
-                  <option>Isparta</option>
-                  <option>İstanbul</option>
-                  <option>İzmir</option>
-                  <option>Kahramanmaraş</option>
-                  <option>Karabük</option>
-                  <option>Karaman</option>
-                  <option>Kars</option>
-                  <option>Kastamonu</option>
-                  <option>Kayseri</option>
-                  <option>Kırıkkale</option>
-                  <option>Kırklareli</option>
-                  <option>Kırşehir</option>
-                  <option>Kilis</option>
-                  <option>Kocaeli</option>
-                  <option>Konya</option>
-                  <option>Kütahya</option>
-                  <option>Malatya</option>
-                  <option>Manisa</option>
-                  <option>Mardin</option>
-                  <option>Mersin</option>
-                  <option>Muğla</option>
-                  <option>Muş</option>
-                  <option>Nevşehir</option>
-                  <option>Niğde</option>
-                  <option>Ordu</option>
-                  <option>Osmaniye</option>
-                  <option>Rize</option>
-                  <option>Sakarya</option>
-                  <option>Samsun</option>
-                  <option>Siirt</option>
-                  <option>Sinop</option>
-                  <option>Sivas</option>
-                  <option>Şanlıurfa</option>
-                  <option>Şırnak</option>
-                  <option>Tekirdağ</option>
-                  <option>Tokat</option>
-                  <option>Trabzon</option>
-                  <option>Tunceli</option>
-                  <option>Uşak</option>
-                  <option>Van</option>
-                  <option>Yalova</option>
-                  <option>Yozgat</option>
-                  <option>Zonguldak</option>
-                </optgroup>
+              <select id="sehir" name="sehir" required data-bayi-listesi="/kampanya/citroen-bayiler.json">
+                <option value="">Şehirler yükleniyor…</option>
               </select>
+            </div>
+            <div class="form-group">
+              <label for="bayi">Yetkili Satıcı *</label>
+              <select id="bayi" name="bayi" required disabled>
+                <option value="">Önce şehir seçin</option>
+              </select>
+              <small class="alan-notu">Yalnızca Citroën yetkili satıcısı bulunan şehirler listelenir.</small>
             </div>
             <div class="form-group">
               <label for="zaman">Ne zaman almayı düşünüyorsunuz?</label>
@@ -224,8 +145,8 @@
             </div>
 
             <div class="onay-grubu">
-              <label class="onay"><input type="checkbox" required> <span><a href="/gizlilik-politikasi.html" target="_blank">Aydınlatma Metni</a>'ni okudum; kişisel verilerimin bu kampanya teklifi için işlenmesine, Citroën yetkili satıcılarıyla paylaşılmasına ve yurt dışına aktarılmasına açık rıza veriyorum.</span></label>
-              <label class="onay"><input type="checkbox" name="ticariIzin"> <span>Kampanya ve fırsatlardan SMS, arama ve e-posta ile haberdar olmak istiyorum. (İsteğe bağlı)</span></label>
+              <label class="onay"><input type="checkbox" name="kvkkOnay" required> <span><a href="/gizlilik-politikasi.html" target="_blank">Aydınlatma Metni</a>'ni okudum; kişisel verilerimin bu kampanya teklifi için işlenmesine, Citroën yetkili satıcılarıyla paylaşılmasına ve yurt dışına aktarılmasına açık rıza veriyorum.</span></label>
+              <label class="onay"><input type="checkbox" name="ticariIzin"> <span>Citroën ürün ve kampanyalarıyla ilgili TOFAŞ Türk Otomobil Fabrikası A.Ş. ve Citroën yetkili satıcıları tarafından SMS, arama ve e-posta ile ticari elektronik ileti gönderilmesine izin veriyorum. (İsteğe bağlı)</span></label>
             </div>
 
             <button type="submit" class="btn-submit">Teklif Al</button>
