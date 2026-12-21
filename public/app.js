@@ -768,9 +768,10 @@ function exitPopupAnimasyonKapat(callback) {
 const HUBSPOT_PORTAL_ID = '148267519';
 const HUBSPOT_FORM_ID = '6682f757-8340-4c04-a898-a7c480a431b6';
 
-// Meta Pixel Lead olayı (lead kampanyaları optimizasyonu için)
+// Meta Pixel Lead ve TikTok SubmitForm olayları (lead kampanyaları optimizasyonu için)
 function metaLeadGonder(kaynak) {
   if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: kaynak });
+  if (window.ttq) window.ttq.track('SubmitForm', { content_name: kaynak });
 }
 
 // Türkiye cep telefonu: 05XX XXX XX XX, 5XX..., +90 5XX... kabul edilir; +905XXXXXXXXX döner

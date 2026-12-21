@@ -146,6 +146,8 @@ async function kampanyaFormGonder(e) {
     return;
   }
   if (typeof fbq === 'function') fbq('track', 'Lead', { content_name: lead.kaynak });
+  // TikTok kampanyaları "Submit form" (API'de FORM) olayına göre optimize edilir; kişisel veri gönderilmez
+  if (window.ttq) window.ttq.track('SubmitForm', { content_name: lead.kaynak });
   form.hidden = true;
   document.getElementById('kampanyaBasari').hidden = false;
 }
