@@ -1,8 +1,9 @@
 // ─── ÇEREZ ONAYI ─────────────────────────────────────────
-// Pazarlama ve analitik çerezleri (Meta Pixel, HubSpot izleme) yalnızca "Kabul Et" sonrası yüklenir.
+// Pazarlama ve analitik çerezleri (Google Analytics 4, Meta Pixel, HubSpot izleme) yalnızca "Kabul Et" sonrası yüklenir.
 // Meta Pixel yükleyicisi (metaPixelYukle) her sayfanın <head> bölümünde tanımlıdır.
 (function () {
   const ANAHTAR = 'cerezOnayi';
+  const GA4_OLCUM_KIMLIGI = 'G-5ZPT4ZFPPR'; // GA4 mülkü aracfirsat.com (571265526)
 
   function tercihOku() {
     try { return localStorage.getItem(ANAHTAR); } catch { return null; }
@@ -22,7 +23,21 @@
     document.body.appendChild(s);
   }
 
+  function ga4Yukle() {
+    if (!GA4_OLCUM_KIMLIGI || document.getElementById('ga4-loader')) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA4_OLCUM_KIMLIGI);
+    const s = document.createElement('script');
+    s.id = 'ga4-loader';
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_OLCUM_KIMLIGI;
+    document.head.appendChild(s);
+  }
+
   function izlemeyiBaslat() {
+    ga4Yukle();
     if (window.metaPixelYukle) window.metaPixelYukle();
     hubspotIzlemeYukle();
   }
@@ -41,7 +56,7 @@
     el.setAttribute('aria-label', 'Çerez tercihleri');
     el.innerHTML = `
       <p>Sitemizde zorunlu çerezlerin yanı sıra, reklamlarımızın performansını ölçmek ve size uygun içerik sunmak için
-      pazarlama ve analitik çerezleri (Meta, HubSpot) kullanmak istiyoruz. Bu çerezler yalnızca onayınızla kullanılır.
+      pazarlama ve analitik çerezleri (Google Analytics, Meta, HubSpot) kullanmak istiyoruz. Bu çerezler yalnızca onayınızla kullanılır.
       <a href="/gizlilik-politikasi.html#cerezler">Ayrıntılı bilgi</a></p>
       <div class="cerez-butonlar">
         <button type="button" data-tercih="red">Reddet</button>
@@ -65,7 +80,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const tercih = tercihOku();
-    if (tercih === 'kabul') hubspotIzlemeYukle();
+    if (tercih === 'kabul') { ga4Yukle(); hubspotIzlemeYukle(); }
     else if (tercih !== 'red') bannerGoster();
   });
 })();
