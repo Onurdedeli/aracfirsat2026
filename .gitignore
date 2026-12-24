@@ -1,4 +1,5 @@
 node_modules/
+# Eski yerel sunucunun veritabanı; içinde müşteri talepleri olabilir, asla commit'lenmez
 aracfirsat.db
 aracfirsat.db-shm
 aracfirsat.db-wal
