@@ -341,11 +341,15 @@ app.post('/api/leads/hizli', async (req, res) => {
 });
 
 // ─── API: ADMIN ──────────────────────────────────────────
-const ADMIN_SIFRE = '11041984';
+// Şifre koda yazılmaz: ortam değişkeninden ya da .env dosyasından okunur (bkz. .env.example).
+// Tanımlı değilse yönetici API'si tamamen kapalıdır.
+try { process.loadEnvFile(path.join(__dirname, '.env')); } catch { /* .env yoksa ortam değişkeni kullanılır */ }
+const ADMIN_SIFRE = process.env.ADMIN_SIFRE || '';
+if (!ADMIN_SIFRE) console.warn('[ADMIN] ADMIN_SIFRE tanımlı değil, yönetici girişi kapalı');
 
 function adminAuth(req, res, next) {
   const sifre = req.headers['x-admin-key'];
-  if (sifre !== ADMIN_SIFRE) {
+  if (!ADMIN_SIFRE || sifre !== ADMIN_SIFRE) {
     return res.status(401).json({ error: 'Yetkisiz erisim' });
   }
   next();

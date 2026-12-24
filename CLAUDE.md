@@ -25,7 +25,7 @@ All backend logic lives in one file:
 - **Seed data:** 51 cars are seeded on first run when `araclar` table is empty; 17 motorcycles are seeded when there are no `tip = 'motosiklet'` rows.
 - **Vehicle type:** `araclar.tip` is `otomobil` or `motosiklet`. Car segments: sedan/suv/hatchback/crossover; motorcycle segments: scooter/naked/adventure/sport/touring/cruiser. Motorcycle `hp` is metric PS.
 - **Lead scoring:** `leadPuanHesapla()` scores leads 0-100 based on luxury brand, email provided, notes length, preferred date, city size, and vehicle price.
-- **Admin auth:** Simple header-based auth (`x-admin-key` header) - not session-based.
+- **Admin auth:** Simple header-based auth (`x-admin-key` header) - not session-based. The password comes from `ADMIN_SIFRE` in the environment or `.env` (see `.env.example`); unset = admin API closed. Never hardcode it: this repo is public.
 - **Email:** Nodemailer integration (disabled by default via `MAIL_CONFIG.enabled`).
 - **Cron:** Monthly price update reminder via node-cron (1st of each month, 09:00 Istanbul time).
 
