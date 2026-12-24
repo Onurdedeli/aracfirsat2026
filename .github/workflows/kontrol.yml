@@ -1,0 +1,31 @@
+# Her PR'da: söz dizimi, public/ ile docs/ eşitliği, araç verisi, form sabitleri ve SEO sayfalarının güncelliği.
+# GitHub Pages main'deki docs/ klasörünü olduğu gibi yayınladığından hatalar birleştirmeden önce burada yakalanır.
+name: Kontrol
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Dosya ve veri kontrolü
+        run: node kreatif/kontrol.js
+      - name: SEO sayfaları güncel mi
+        run: |
+          node kreatif/seo-uret.js
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --short
+            echo "::error::SEO çıktıları eski. 'node kreatif/seo-uret.js' çalıştırıp sonucu commit'leyin."
+            exit 1
+          fi
