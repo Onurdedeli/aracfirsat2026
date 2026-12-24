@@ -12,7 +12,9 @@ AracFirsat2026 is a Turkish zero-kilometer (new) car price comparison website wi
 - **Dev mode (auto-reload):** `npm run dev` (uses `node --watch`)
 - **Install dependencies:** `npm install`
 
-No test framework, linter, or build step is configured.
+- **Pre-publish check:** `node kreatif/kontrol.js` (read-only: JS syntax, `public/` vs `docs/`, vehicle data, form constants, campaign pages)
+
+There is no test framework, linter or build step. `.github/workflows/kontrol.yml` runs the check above on every PR and fails if `node kreatif/seo-uret.js` would change any file. `docs/` on `main` is the live site, so changes go in through a PR.
 
 ## Architecture
 
