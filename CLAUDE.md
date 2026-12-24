@@ -4,62 +4,29 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-AracFirsat2026 is a Turkish zero-kilometer (new) car price comparison website with test drive lead collection. It runs as an Express.js server with a SQLite database (better-sqlite3) and serves a vanilla HTML/CSS/JS frontend.
+AracFirsat2026 is a Turkish zero-kilometer (new) car price comparison website with test drive lead collection. It is a static vanilla HTML/CSS/JS site served by GitHub Pages from `docs/`. There is no server and there are no npm dependencies; the scripts in `kreatif/` need only Node 22.
 
 ## Commands
 
-- **Start server:** `npm start` (runs on port 3000, or `PORT` env)
-- **Dev mode (auto-reload):** `npm run dev` (uses `node --watch`)
-- **Install dependencies:** `npm install`
-
+- **Local preview:** `python3 -m http.server 3000 --directory docs`, then open `http://localhost:3000`. On localhost `app.js` first tries `/api/...` (404 is expected) and falls back to the embedded data. **Forms submitted locally still write real leads** to Supabase/HubSpot, and campaign forms go on to Kiva: don't submit them while testing.
 - **Pre-publish check:** `node kreatif/kontrol.js` (read-only: JS syntax, `public/` vs `docs/`, vehicle data, form constants, campaign pages)
 
 There is no test framework, linter or build step. `.github/workflows/kontrol.yml` runs the check above on every PR and fails if `node kreatif/seo-uret.js` would change any file. `docs/` on `main` is the live site, so changes go in through a PR.
 
 ## Architecture
 
-### Backend (`server.js` - single file)
+### Site files
 
-All backend logic lives in one file:
-- **Database:** SQLite via better-sqlite3 with WAL mode. DB file is `aracfirsat.db`. Tables: `araclar` (vehicles), `leads` (test drive requests), `fiyat_gecmisi` (price history). Schema is created on startup with ALTER TABLE migrations for new columns.
-- **Seed data:** 51 cars are seeded on first run when `araclar` table is empty; 17 motorcycles are seeded when there are no `tip = 'motosiklet'` rows.
-- **Vehicle type:** `araclar.tip` is `otomobil` or `motosiklet`. Car segments: sedan/suv/hatchback/crossover; motorcycle segments: scooter/naked/adventure/sport/touring/cruiser. Motorcycle `hp` is metric PS.
-- **Lead scoring:** `leadPuanHesapla()` scores leads 0-100 based on luxury brand, email provided, notes length, preferred date, city size, and vehicle price.
-- **Admin auth:** Simple header-based auth (`x-admin-key` header) - not session-based.
-- **Email:** Nodemailer integration (disabled by default via `MAIL_CONFIG.enabled`).
-- **Cron:** Monthly price update reminder via node-cron (1st of each month, 09:00 Istanbul time).
+- `docs/` is the live site; `public/` is its source copy. Both must stay in sync by hand (`kreatif/kontrol.js` checks this); the HTML differs only in the two HTTPS redirect lines.
+- `index.html` - vehicle listing, comparison, test drive form
+- `app.js` - all client-side logic plus the vehicle data (`ARAC_VERILERI`, `MOTOSIKLET_VERILERI`). This is the only source of prices.
+- `style.css` - all styles
+- **Vehicle type:** `tip` is `otomobil` or `motosiklet`. Car segments: sedan/suv/hatchback/crossover; motorcycle segments: scooter/naked/adventure/sport/touring/cruiser. Motorcycle `hp` is metric PS.
+- An Express/SQLite server with an admin panel existed until December 2026 and was removed because the live site never used it. The `/api/...` branches in `app.js` (`STATIK_MOD` false) are leftovers and never run on the live site. Old local copies may still have an `aracfirsat.db` with leads in it: it stays gitignored and must never be committed.
 
-### API Routes
+### Lead Storage
 
-Public:
-- `GET /api/araclar` - list vehicles (filterable by tip/marka/segment/yakit, sortable)
-- `GET /api/markalar` - distinct brand list (optional `?tip=`)
-- `POST /api/leads` - submit test drive lead
-- `POST /api/leads/hizli` - quick lead (phone only, for exit-intent)
-- `GET /api/fiyat-gecmisi/:aracId` - price history for a vehicle
-
-Admin (require `x-admin-key` header):
-- CRUD for leads and vehicles under `/api/admin/`
-- `GET /api/admin/istatistikler` - dashboard stats
-- `PATCH /api/admin/araclar/:id/fiyat` - single price update with history
-- `POST /api/admin/fiyat-guncelle/toplu` - bulk percentage-based price update
-- `GET /api/admin/leads/export` - CSV export
-
-### Frontend
-
-- `public/index.html` - main consumer-facing page (vehicle listing, comparison, test drive form)
-- `public/admin.html` - admin panel
-- `public/app.js` - client-side JS with embedded vehicle data for static fallback
-- `public/style.css` - all styles
-
-### Dual Deployment
-
-- **Dynamic:** Express server with SQLite (`server.js` + `public/`)
-- **Static (GitHub Pages):** `docs/` folder mirrors `public/` with hardcoded vehicle data in `app.js` (no API calls). When updating vehicles or frontend, `docs/` must be synced manually.
-
-### Lead Storage on the Static Site
-
-- On GitHub Pages there is no server, so `leadIlet()` in `app.js` writes every lead to Supabase (`SUPABASE_URL` / `SUPABASE_ANON_KEY` constants; empty = skipped) and, only when an email is present, to the HubSpot form. The HubSpot form requires `email` and rejects phone-only submissions with 400.
+- `leadIlet()` in `app.js` writes every lead to Supabase (`SUPABASE_URL` / `SUPABASE_ANON_KEY` constants; empty = skipped) and, only when an email is present, to the HubSpot form. The HubSpot form requires `email` and rejects phone-only submissions with 400.
 - Table, RLS and grants: `supabase/leads.sql` (anon can only INSERT; leads are read in the Supabase dashboard).
 - Lead summary email: `supabase/lead-ozet.sql` schedules `lead_ozet_gonder()` with pg_cron at 09:00 and 21:00 Istanbul; it emails the last 12 hours' lead count by source (rows whose `ad_soyad` starts with `TEST` are skipped) through the Resend API via pg_net. The Resend key and recipient live in Supabase Vault (`resend_api_key`, `lead_bildirim_alici`, optional `lead_bildirim_gonderen`), never in the repo. Add a label for each new campaign `kaynak` there.
 - Kiva CRM forwarding (TOFAŞ, doc "KIVA CRM – Smatch Lead Entegrasyon 2026.1"): `supabase/kiva.sql` adds `kiva_*`, `bayi`, `izin_metni`, `ip`, `tarayici` columns, a BEFORE INSERT trigger that fills ip/tarayici from PostgREST request headers, the `kiva_token` table and an INSERT trigger on `kampanya-%` leads that calls the `kiva-gonder` Edge Function (`supabase/functions/kiva-gonder/index.ts`, deployed from the Dashboard with JWT verification off; authenticated by Vault `kiva_tetik_anahtari` = Edge secret `KIVA_TETIK_ANAHTARI`). The function posts `{records:[...]}` to `KIVA_API_URL/data/crm/lead` (lead_source 93 Smatch, brand/model per kaynak in `KAMPANYALAR`), caches the 24h token in `kiva_token`, and builds `consent_proof` from the stored checkbox texts, IP, user agent and the live privacy page. Missing Kiva secrets = dry mode (`kuru`); no dealer = `eksik`. Resend with `select public.lead_kiva_bekleyenleri_ilet(true);`. Run the SQL before publishing a form that writes new columns, or inserts fail.
